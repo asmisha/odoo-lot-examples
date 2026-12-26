@@ -4,6 +4,8 @@ Check stock by lot at month-end and count the labels for a receipt. The examples
 
 [Download the Excel workbook](https://github.com/asmisha/odoo-lot-examples/releases/download/v1.0/lot-checks.xlsx) and save a local copy. Both sheets start with synthetic examples. Replace the blue cells with your values and clear the blue cells on unused rows. Paste values only. Keep product references and lot numbers as text to preserve leading zeros. Each sheet has five input rows.
 
+To get notified about new workbook releases, sign in to GitHub and select **Watch → Custom → Releases** at the top of this repository.
+
 **Did your spreadsheet turn `00010` into `10`?** Check the raw export before adding zeros. Your catalog may already contain a different product with the code `10`. Our [six-row CSV example and Calc template](https://github.com/asmisha/csv-import-checks) show how to flag both products. Run that check on one row per product. In a lot statement, the same product can legitimately appear on several rows.
 
 ## 1. Inventory at date by lot
