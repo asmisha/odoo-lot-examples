@@ -1,4 +1,4 @@
-# Odoo 19 and 20: two warehouse checks in Excel
+# Odoo inventory in Excel: stock by lot and label counts
 
 Check stock by lot at month-end and count the labels for a receipt. The examples show how two lot discrepancies can cancel out and why three partly filled sacks may need a manual count.
 
@@ -30,7 +30,15 @@ Clear cell **G11** to accept the estimate (15 total), or enter `0` to skip that 
 
 You can use and edit the workbook for your own checks. It contains no macros or external data connections. We prepared these examples with AI assistance and tested recalculation in Odoo Spreadsheet. We haven’t tested them in Microsoft Excel.
 
-## Using the same data in Odoo 19 and 20
+### Odoo 18: why five packs can give you six labels
+
+In our Odoo 18 Community test, we ordered five 125 g packs. The purchase order recorded `0.625 kg` as `0.63 kg`. That put `630 g` on the receipt. Dividing by 125 gives 5.04, so the sheet rounds up to six labels.
+
+Try this on a fresh copy of **Label copies**. Change **C9** to `g`, **D9** to `630` and **E9** to `125`. The estimate in **F9** rises to `6`. If you counted five packs, enter `5` in **G9**. The total returns to 16. Leave the stock record alone while you check the order and delivery.
+
+The same `630 g` can also be a partial delivery against an order for ten packs. Check the physical count for that lot before you override the estimate.
+
+## Using the same data in Odoo
 
 Both examples work offline. We publish two paid Odoo Apps for teams that repeat these checks on Odoo.sh or their own server. Both require support for custom Python modules.
 
@@ -38,6 +46,6 @@ Both examples work offline. We publish two paid Odoo Apps for teams that repeat 
 
 [warehouse.csv](warehouse.csv) is the external statement for the first example. Keep the leading zeros when importing it into a spreadsheet. The module takes this CSV format and compares it with your own Odoo history. To reproduce the two differences, your test database must also have 6 units of lot `00001` and 4 of lot `00002` at the selected cutoff. Match the company, internal locations, time zone and unit before comparing.
 
-**Lot Labels by Pack Size** · [Odoo 19](https://apps.odoo.com/apps/modules/19.0/stock_lot_pack_labels) · [Odoo 20](https://apps.odoo.com/apps/modules/20.0/stock_lot_pack_labels)
+**Lot Labels by Pack Size** · [Odoo 18](https://apps.odoo.com/apps/modules/18.0/stock_lot_pack_labels) · [Odoo 19](https://apps.odoo.com/apps/modules/19.0/stock_lot_pack_labels) · [Odoo 20](https://apps.odoo.com/apps/modules/20.0/stock_lot_pack_labels)
 
-On a completed receipt, the module can suggest counts from packaging units recorded on the stock moves. Check the physical packs and edit the copies for each lot before downloading a single file of standard PDF or ZPL labels.
+On a completed receipt, the module can suggest counts from the packaging recorded on the stock moves. On Odoo 18, check the **Packaging** field on the purchase order line. In the example above, the module suggested five labels when the entire rounded order line was received in one lot and the user could read that line. It suggested six for the partial delivery. Check the physical packs and edit the copies for each lot before downloading a single file of standard PDF or ZPL labels.
